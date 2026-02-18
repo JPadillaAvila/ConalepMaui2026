@@ -1,0 +1,73 @@
+﻿@page "/login"
+@inject AuthService AuthService
+@inject NavigationManager Nav
+@inject TokenService TokenService
+
+<h3>Iniciar sesión</h3>
+
+<div class="login-container">
+    <div class="form-group">
+        <label>Usuario</label>
+        <input class="form-control"
+               @bind="usuario"
+               placeholder="Usuario" />
+    </div>
+
+    <div class="form-group">
+        <label>Contraseña</label>
+        <input class="form-control"
+               type="password"
+               @bind="password"
+               placeholder="Contraseña" />
+    </div>
+
+    @if (!string.IsNullOrEmpty(error))
+    {
+        <div class="alert alert-danger">@error</div>
+    }
+
+    <button class="btn btn-primary w-100"
+            @onclick="Login"
+            disabled="@isLoading">
+        @(isLoading ? "Validando..." : "Entrar")
+    </button>
+</div>
+
+@code {
+    private string usuario = string.Empty;
+    private string password = string.Empty;
+    private string error = string.Empty;
+    private bool isLoading = false;
+
+    private async Task Login()
+    {
+        error = string.Empty;
+        isLoading = true;
+
+        var success = await AuthService.LoginAsync(usuario, password);
+
+        isLoading = false;
+
+        if (!success)
+        {
+            error = "Usuario o contraseña incorrectos";
+            return;
+        }
+
+        await RedirigirPorRol();
+    }
+
+    private async Task RedirigirPorRol()
+    {
+        var rol = await TokenService.GetRoleAsync();
+
+        if (rol == "Administrador")
+        {
+            Nav.NavigateTo("/admin", true);
+        }
+        else
+        {
+            Nav.NavigateTo("/home", true);
+        }
+    }
+}

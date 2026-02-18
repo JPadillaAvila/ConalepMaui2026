@@ -1,0 +1,68 @@
+﻿@page "/usersList"
+@using ConalepMaui2026.Dtos
+@using ConalepMaui2026.ViewModels
+
+@inject UsersViewModel Vm
+@inject TokenService TokenService
+@inject NavigationManager Nav
+
+<h3>Usuarios</h3>
+
+@if (Vm.IsBusy)
+{
+        <p>Cargando...</p>
+}
+else
+{
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Usuario</th>
+                    <th>Rol</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var u in Vm.Users)
+            {
+                        <tr>
+                            <td>@u.Usuario</td>
+                            <td>@u.Rol</td>
+                            <td>
+                                <button class="btn btn-danger btn-sm"
+                                        @onclick="() => ConfirmDelete(u)">
+                                    Eliminar
+                                </button>
+                            </td>
+                        </tr>
+            }
+            </tbody>
+        </table>
+}
+
+@code {
+
+    protected override async Task OnInitializedAsync()
+    {
+        var role = await TokenService.GetRoleAsync();
+
+        if (role != "Administrador")
+        {
+            Nav.NavigateTo("/login");
+            return;
+        }
+
+        await Vm.LoadUsersAsync();
+    }
+
+    async Task ConfirmDelete(UserDto user)
+    {
+        var ok = await Application.Current.MainPage
+            .DisplayAlert("Confirmar",
+                          $"¿Eliminar a {user.Usuario}?",
+                          "Sí", "No");
+
+        if (ok)
+            await Vm.DeleteUserAsync(user);
+    }
+}

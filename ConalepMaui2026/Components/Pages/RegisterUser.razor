@@ -1,0 +1,78 @@
+﻿@page "/CrearUsuario"
+@inject UserService UserService
+
+@inject UserService UserService
+@inject TokenService TokenService
+@inject NavigationManager Nav
+
+<h3>Panel Administrador</h3>
+
+<div class="form-group">
+    <label>Usuario</label>
+    <input class="form-control" @bind="usuario" />
+</div>
+
+<div class="form-group">
+    <label>Contraseña</label>
+    <input type="password" class="form-control" @bind="password" />
+</div>
+
+<div class="form-group">
+    <label>Rol</label>
+    <select class="form-control" @bind="rol">
+        <option value="Usuario">Usuario</option>
+        <option value="Administrador">Administrador</option>
+    </select>
+</div>
+
+@if (!string.IsNullOrEmpty(mensaje))
+{
+    <div class="alert alert-info">@mensaje</div>
+}
+
+<button class="btn btn-primary" @onclick="CrearUsuario">
+    Crear Usuario
+</button>
+
+<button class="btn btn-secondary ms-2" @onclick="Logout">
+    Cerrar sesión
+</button>
+
+@code {
+    string usuario = "";
+    string password = "";
+    string rol = "Usuario";
+    string mensaje = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        var rolActual = await TokenService.GetRoleAsync();
+
+        if (rolActual != "Administrador")
+        {
+            Nav.NavigateTo("/login", true);
+        }
+    }
+
+    async Task CrearUsuario()
+    {
+        var ok = await UserService.CrearUsuarioAsync(usuario, password, rol);
+
+        mensaje = ok
+            ? "Usuario creado correctamente"
+            : "Error al crear usuario";
+
+        if (ok)
+        {
+            usuario = "";
+            password = "";
+            rol = "Usuario";
+        }
+    }
+
+    async Task Logout()
+    {
+        await TokenService.RemoveTokenAsync();
+        Nav.NavigateTo("/login", true);
+    }
+}

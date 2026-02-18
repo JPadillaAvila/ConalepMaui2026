@@ -1,0 +1,33 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35931.197
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConalepMaui2026", "ConalepMaui2026\ConalepMaui2026.csproj", "{F56C5D2B-695C-4267-A9B7-B87917B49C83}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LogApi", "..\LogApi\LogApi\LogApi.csproj", "{57DEFE74-357F-64D9-BEA9-BC1E7E8CBFD3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F56C5D2B-695C-4267-A9B7-B87917B49C83}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F56C5D2B-695C-4267-A9B7-B87917B49C83}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F56C5D2B-695C-4267-A9B7-B87917B49C83}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{F56C5D2B-695C-4267-A9B7-B87917B49C83}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F56C5D2B-695C-4267-A9B7-B87917B49C83}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F56C5D2B-695C-4267-A9B7-B87917B49C83}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{57DEFE74-357F-64D9-BEA9-BC1E7E8CBFD3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{57DEFE74-357F-64D9-BEA9-BC1E7E8CBFD3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{57DEFE74-357F-64D9-BEA9-BC1E7E8CBFD3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{57DEFE74-357F-64D9-BEA9-BC1E7E8CBFD3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {FB97C3C9-1449-438C-AD89-659617121F2C}
+	EndGlobalSection
+EndGlobal
